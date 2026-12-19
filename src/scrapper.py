@@ -2,12 +2,24 @@ import requests
 
 BASE_URL = "https://support.optisigns.com"
 
-API_ENDPOINT = "/api/v2/help_center/en-us/articles.json"
+API_URL = f"{BASE_URL}/api/v2/help_center/en-us/articles.json"
 
-def fetch_articles():
-    """Fetch articles using Zendesk Help Center API."""
+def fetch_articles(limit=30):
+    """
+    Fetch articles using Zendesk Help Center API.
 
-    url = BASE_URL + API_ENDPOINT
+    Args:
+        limit: Minium number of valid articles to fetch.
+
+    Returns:
+        List of article dictionaries
+    """
+
+    articles = []
+    seen_ids = set()
+
+    next_url = API_URL
+
     headers = {
         "Accept": "application/json"
     }
@@ -16,33 +28,69 @@ def fetch_articles():
         "per_page": 30
     }
 
-    try:
-        print(f"Requesting: {url}")
-        response = requests.get(url, headers=headers, params=params, timeout=20)
+    page_number = 1
 
-        print(f"HTTP Status: {response.status_code}")
+    while next_url and len(articles) < limit:
+        print(f"\nFetching page {page_number}...")
+
+        response = requests.get(next_url, headers=headers, params=params, timeout=20)
 
         response.raise_for_status()
+
         data = response.json()
-        articles = data.get("articles", [])
+        page_articles = data.get("articles", [])
 
-        print(f"Fetched {len(articles)} articles")
-        return articles
+        for article in page_articles:
+            article_id = article.get("id")
+            article_body = article.get("body")
+            if not article_id or not article_body:
+                continue
 
-    except requests.exceptions.RequestException as error:
-        print(f"Request failed: {error}")
-        return []
+            if article_id in seen_ids:
+                continue
 
-    except ValueError as error:
-        print(f"Invalid JSON response: {error}")
-        return [];
+            seen_ids.add(article_id)
+            articles.append(article)
+
+            if (len(articles) >= limit):
+                break
+
+        print(f"Total valid articles: {len(articles)}")
+
+        next_url = data.get("next_page")
+
+        params = None
+
+        page_number += 1
+
+    if len(articles) < limit:
+        raise RuntimeError(f"only fetched {len(articles)} articles. "
+                            f"Required: {limit}")
+
+    return articles
 
 if __name__ == "__main__":
-    articles = fetch_articles()
+    try:
+        articles = fetch_articles(limit=30)
+        print("\n" + "=" * 50)
+        print("SCRAPING SUMARY")
+        print("=" * 50)
 
-    for article in articles[:5]:
-        print("-" * 50)
-        print(f"ID: {article.get('id')}")
-        print(f"Title: {article.get('title')}")
-        print(f"URL: {article.get('url')}")
+        print(f"Total articles: {len(articles)}")
+
+        for index, article in enumerate(articles, start=1):
+            print("-" * 50)
+
+            print(f"Article #{index}")
+            print(f"ID: {article.get('id')}")
+            print(f"Title: {article.get('title')}")
+            print(f"URL: {article.get('url')}")
+            print(f"Updated: {article.get('updated_at')}")
+
+        print("\nScraping Completed successfully!")
+
+    except (requests.RequestException, ValueError, RuntimeError) as error:
+        print(f"\nScraping failed: {error}")
+        raise
+
 
