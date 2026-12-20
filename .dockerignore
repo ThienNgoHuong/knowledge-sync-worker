@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+!.env.sample
+
+# Python virtual environments
+.venv
+venv
+env
+
+# Python cache
+__pycache__
+*.pyc
+.pytest_cache
+
+# IDE
+.idea
+.vscode
+
+# Tests and development scripts
+tests
+scripts
+
+# Local generated articles
+data
+
+# Logs and local state
+*.log
+logs
