@@ -1,4 +1,5 @@
 from types import SimpleNamespace
+from src.citations import extract_article_url
 
 from src import citations
 
@@ -61,4 +62,20 @@ def test_duplicate_citations(tmp_path, monkeypatch):
     assert result == [
         "https://support.optisigns.com/test"
     ]
+
+    def test_extract_article_url_from_markdown(tmp_path):
+        markdown_file = tmp_path / "youtube.md"
+
+        markdown_file.write_text(
+            "# How to Use YouTube with OptiSigns\n\n"
+            "Article URL: "
+            "https://support.optisigns.com/hc/en-us/articles/360051014713\n",
+            encoding="utf-8",
+        )
+
+        result = extract_article_url(markdown_file)
+
+        assert result == (
+            "https://support.optisigns.com/hc/en-us/articles/360051014713"
+        )
 

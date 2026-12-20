@@ -93,4 +93,21 @@ if __name__ == "__main__":
         print(f"\nScraping failed: {error}")
         raise
 
+def fetch_article_by_id(article_id: int):
+    """Fetch one specific article from the Zendesk Help Center API."""
+    import requests
 
+    url = (
+        "https://support.optisigns.com"
+        f"/api/v2/help_center/en-us/articles/{article_id}.json"
+    )
+
+    response = requests.get(url, timeout=30)
+    response.raise_for_status()
+
+    article = response.json()["article"]
+
+    if not article.get("body"):
+        raise ValueError(f"Article {article_id} has no content")
+
+    return article

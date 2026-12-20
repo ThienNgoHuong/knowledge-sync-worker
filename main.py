@@ -2,7 +2,7 @@ import sys
 import logging
 import time
 
-from src.scrapper import fetch_articles
+from src.scrapper import fetch_articles, fetch_article_by_id
 from src.markdown_converter import save_articles
 from src.sync import sync_articles
 from src.public_logs import publish_latest_run
@@ -30,6 +30,15 @@ def run_pipeline():
     logger.info("STEP 1/3: Fetching articles...")
 
     articles = fetch_articles(limit=30)
+
+    # Include the YouTube guide required for the assistant demo.
+    youtube_article = fetch_article_by_id(360051014713)
+
+    # Avoid duplicates if the article already exists in the fetched list.
+    existing_ids = {str(article["id"]) for article in articles}
+
+    if str(youtube_article["id"]) not in existing_ids:
+        articles.append(youtube_article)
 
     logger.info(
         "Fetched %d articles from Zendesk",
