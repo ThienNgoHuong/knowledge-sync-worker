@@ -58,7 +58,7 @@ def ask_optibot(question: str):
     return reasponse
 
 def main():
-    question = "How do I add a YouTube video?"
+    question = "how to connect gg meet"
 
     print("=" * 60)
     print("OPTIBOT AI ASSISTANT")
