@@ -8,7 +8,7 @@ from google.auth import api_key
 
 ARTICLES_DIR = Path("data/articles")
 
-def creat_client():
+def create_client():
     """
     Create Gemini API client
     """
@@ -85,7 +85,7 @@ def upload_all_articles():
     """
     Upload Markdown files that are not already present in the Gemini File Search store.
     """
-    client = creat_client()
+    client = create_client()
     store_id = get_store_id()
 
     markdown_files = sorted(ARTICLES_DIR.glob("*.md"))
