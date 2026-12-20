@@ -1,7 +1,7 @@
 from unittest.mock import MagicMock, patch
-
 from src.public_logs import publish_latest_run
 
+import main as app
 
 def test_skip_publishing_without_storage(monkeypatch):
     monkeypatch.delenv("AZURE_STORAGE_ACCOUNT", raising=False)
@@ -49,3 +49,28 @@ def test_publish_success(monkeypatch):
     _, kwargs = mock_blob.upload_blob.call_args
 
     assert kwargs["overwrite"] is True
+
+    def test_main_success_does_not_publish_failure():
+        with (
+            patch.object(app, "run_pipeline") as mock_pipeline,
+            patch.object(app, "publish_latest_run") as mock_publish,
+        ):
+            assert app.main() == 0
+
+        mock_pipeline.assert_called_once()
+        mock_publish.assert_not_called()
+
+    def test_main_failure_publishes_failure_status():
+        with (
+            patch.object(
+                app,
+                "run_pipeline",
+                side_effect=RuntimeError("Test failure"),
+            ),
+            patch.object(app, "publish_latest_run") as mock_publish,
+        ):
+            assert app.main() == 1
+
+        published_summary = mock_publish.call_args.args[0]
+
+        assert published_summary["status"] == "Failed"

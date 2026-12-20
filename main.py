@@ -57,10 +57,15 @@ def run_pipeline():
 
     sync_result = sync_articles()
 
+    if sync_result["failed"] > 0:
+        raise RuntimeError(
+            f"Gemini sync failed for {sync_result['failed']} document(s)"
+        )
+
     summary = {
         "status": "Succeeded",
         "articles_fetched": len(articles),
-        "markdown_files_saved": len(articles),
+        "markdown_files_saved": saved_count,
         "added": sync_result["added"],
         "updated": sync_result["updated"],
         "skipped": sync_result["skipped"],
@@ -97,18 +102,20 @@ def run_pipeline():
 def main():
     try:
         run_pipeline()
-
-        publish_latest_run({
-            "status": "Failed",
-            "error": "Pipeline execution failed. See Azure execution logs.",
-        })
+        return 0
 
     except Exception:
         logger.exception("PIPELINE FAILED")
-        logger.exception("Could not publish failure status")
-        return 1
 
-    return 0
+        try:
+            publish_latest_run({
+                "status": "Failed",
+                "error": "Pipeline execution failed. See Azure execution logs.",
+            })
+        except Exception:
+            logger.exception("Could not publish failure status")
+
+        return 1
 
 
 if __name__ == "__main__":
