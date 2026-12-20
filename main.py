@@ -5,6 +5,7 @@ import time
 from src.scrapper import fetch_articles
 from src.markdown_converter import save_articles
 from src.sync import sync_articles
+from src.public_logs import publish_latest_run
 
 logging.basicConfig(
     level=logging.INFO,
@@ -56,6 +57,18 @@ def run_pipeline():
 
     sync_result = sync_articles()
 
+    summary = {
+        "status": "Succeeded",
+        "articles_fetched": len(articles),
+        "markdown_files_saved": len(articles),
+        "added": sync_result["added"],
+        "updated": sync_result["updated"],
+        "skipped": sync_result["skipped"],
+        "failed": sync_result["failed"],
+    }
+
+    publish_latest_run(summary)
+
     # Final summary
     elapsed_time = time.monotonic() - start_time
 
@@ -85,8 +98,14 @@ def main():
     try:
         run_pipeline()
 
+        publish_latest_run({
+            "status": "Failed",
+            "error": "Pipeline execution failed. See Azure execution logs.",
+        })
+
     except Exception:
         logger.exception("PIPELINE FAILED")
+        logger.exception("Could not publish failure status")
         return 1
 
     return 0
