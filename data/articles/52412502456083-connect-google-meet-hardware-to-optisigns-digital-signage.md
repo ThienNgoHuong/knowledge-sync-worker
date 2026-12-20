@@ -1,6 +1,6 @@
 # Connect Google Meet Hardware to OptiSigns Digital Signage
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/52412502456083.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/52412502456083/
 
 Last Updated: 2026-11-25T17:03:29Z
 

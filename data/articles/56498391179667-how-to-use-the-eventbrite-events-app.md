@@ -1,6 +1,6 @@
 # How to Use the Eventbrite Events App
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/56498391179667.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/56498391179667/
 
 Last Updated: 2026-11-25T17:02:45Z
 

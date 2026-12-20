@@ -1,6 +1,6 @@
 # AI Tools in OptiSigns: OptiBot, AI Designer, OptiDev and the AI Connector
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/57688527779219.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/57688527779219/
 
 Last Updated: 2026-12-15T17:46:47Z
 

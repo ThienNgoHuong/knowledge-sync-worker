@@ -1,6 +1,6 @@
 # How to Display Grafana Dashboards on OptiSigns
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55447693635731.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55447693635731/
 
 Last Updated: 2026-11-25T17:12:48Z
 

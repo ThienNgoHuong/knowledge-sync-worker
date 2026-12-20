@@ -1,5 +1,5 @@
 from src.markdown_converter import (clean_html,html_to_markdown,generate_slug)
-
+from src.markdown_converter import get_article_url
 
 def test_remove_script():
 
@@ -37,3 +37,37 @@ def test_generate_slug():
     result = generate_slug("How to Add YouTube Videos!")
 
     assert result == "how-to-add-youtube-videos"
+
+    def test_public_article_url():
+        article = {
+            "id": 53095698149011,
+            "locale": "en-us",
+            "url": (
+                "https://optisignshelp.zendesk.com/"
+                "api/v2/help_center/en-us/articles/"
+                "53095698149011.json"
+            )
+        }
+
+        result = get_article_url(article)
+
+        assert result == (
+            "https://support.optisigns.com/"
+            "hc/en-us/articles/53095698149011"
+        )
+
+    def test_prefer_valid_html_url():
+        article = {
+            "id": 53095698149011,
+            "html_url": (
+                "https://support.optisigns.com/"
+                "hc/en-us/articles/"
+                "53095698149011-Using-the-Japan-Earthquake-App"
+            )
+        }
+
+        result = get_article_url(article)
+
+        assert result.endswith(
+            "53095698149011-Using-the-Japan-Earthquake-App"
+        )

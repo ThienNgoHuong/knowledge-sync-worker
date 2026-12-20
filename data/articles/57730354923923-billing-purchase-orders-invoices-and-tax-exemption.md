@@ -1,6 +1,6 @@
 # Billing: Purchase Orders, Invoices and Tax Exemption
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/57730354923923.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/57730354923923/
 
 Last Updated: 2026-11-25T17:16:41Z
 

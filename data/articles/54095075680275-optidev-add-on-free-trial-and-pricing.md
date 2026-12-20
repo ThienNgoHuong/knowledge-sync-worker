@@ -1,6 +1,6 @@
 # OptiDev Add-on - Free Trial and Pricing
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/54095075680275.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/54095075680275/
 
 Last Updated: 2026-12-15T17:56:15Z
 

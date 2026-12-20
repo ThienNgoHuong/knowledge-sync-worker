@@ -1,6 +1,6 @@
 # How to Use the Weather Radar App
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55906396437523.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55906396437523/
 
 Last Updated: 2026-11-25T17:15:38Z
 

@@ -1,6 +1,6 @@
 # How to Use Trash to Restore Deleted Content
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/58353855836307.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/58353855836307/
 
 Last Updated: 2026-12-11T18:06:45Z
 

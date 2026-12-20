@@ -1,6 +1,6 @@
 # Using the X Social App / Add-On
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55709616003219.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55709616003219/
 
 Last Updated: 2026-11-25T17:14:54Z
 

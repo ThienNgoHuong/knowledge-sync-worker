@@ -1,6 +1,6 @@
 # OptiSigns Meeting Viewer for Zoom
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/57946980891027.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/57946980891027/
 
 Last Updated: 2026-11-30T17:51:01Z
 

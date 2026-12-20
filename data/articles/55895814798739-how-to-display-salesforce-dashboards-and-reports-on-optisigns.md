@@ -1,6 +1,6 @@
 # How to Display Salesforce Dashboards and Reports on OptiSigns
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55895814798739.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55895814798739/
 
 Last Updated: 2026-11-25T17:02:53Z
 

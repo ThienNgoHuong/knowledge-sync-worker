@@ -3,6 +3,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+from src.citations import get_citation_urls
 
 SYSTEM_PROMPT = """You are OptiBot, the customer-support bot for OptiSigns.com.
 • Tone: helpful, factual, concise.
@@ -57,7 +58,7 @@ def ask_optibot(question: str):
     return reasponse
 
 def main():
-    question = "how to connect google meet?"
+    question = "How to use earthquake app?"
 
     print("=" * 60)
     print("OPTIBOT AI ASSISTANT")
@@ -72,7 +73,19 @@ def main():
     print("OPTIBOT RESPONSE")
     print("=" * 60)
 
-    print(response.text or "No answer returned.")
+    answer = response.text or "No answer returned."
+
+    print(answer)
+
+    citation_urls = get_citation_urls(response)
+
+    if citation_urls:
+        print("\nSOURCES")
+        for url in citation_urls:
+            print(f"Article URL: {url}")
+
+    else:
+        print("\nNo document citations found.")
 
     print("\n" + "=" * 60)
     print("GROUNDING METADATA")

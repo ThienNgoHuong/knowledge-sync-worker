@@ -1,6 +1,6 @@
 # How to Use the 25Live App
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/58092679349907.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/58092679349907/
 
 Last Updated: 2026-12-09T18:21:27Z
 

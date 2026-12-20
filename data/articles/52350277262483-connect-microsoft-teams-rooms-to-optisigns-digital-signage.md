@@ -1,6 +1,6 @@
 # Connect Microsoft Teams Rooms to OptiSigns Digital Signage
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/52350277262483.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/52350277262483/
 
 Last Updated: 2026-11-25T17:03:31Z
 

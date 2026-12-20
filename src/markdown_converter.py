@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 from markdownify import markdownify
@@ -52,7 +53,7 @@ def article_to_markdown(article: dict) -> str:
     """
 
     title = article.get("title", "Untitled")
-    url = article.get("url", "")
+    url = get_article_url(article)
     updated_at = article.get("updated_at", "")
     html_body = article.get("body") or ""
     content = html_to_markdown(html_body)
@@ -95,6 +96,35 @@ def save_articles(articles: list) -> int:
         saved_count += 1
 
     return saved_count
+
+
+def get_article_url(article: dict) -> str:
+    """
+    Return a public Help Center URL, not API URL
+    """
+
+    html_url = article.get("url") or ""
+
+    if html_url:
+        parsed = urlparse(html_url)
+
+        if (
+            parsed.scheme == "https"
+            and parsed.netloc == "support.optisigns.com"
+            and parsed.path.startswith("/hc/")
+        ):
+            return html_url
+
+    article_id = article.get("id")
+    locale = article.get("locale") or "en-us"
+
+    if not article_id:
+        raise ValueError("Article ID is missing")
+
+    return (
+        f"https://support.optisigns.com/"
+        f"hc/{locale}/articles/{article_id}/"
+    )
 
 def main():
 

@@ -1,6 +1,6 @@
 # OptiSigns Digital Signage App for Zoom — Adding, Using, and Removing the App
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/52523606879251.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/52523606879251/
 
 Last Updated: 2026-11-25T17:03:27Z
 

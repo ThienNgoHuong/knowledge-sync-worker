@@ -1,6 +1,6 @@
 # Connect SharePoint News to OptiSigns Digital Signage
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55450681344915.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55450681344915/
 
 Last Updated: 2026-11-25T17:10:32Z
 

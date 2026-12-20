@@ -1,6 +1,6 @@
 # The New Designer: Complete Feature Guide
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/57645638683411.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/57645638683411/
 
 Last Updated: 2026-11-25T17:20:22Z
 

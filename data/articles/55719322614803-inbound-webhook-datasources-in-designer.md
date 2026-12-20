@@ -1,6 +1,6 @@
 # Inbound Webhook DataSources in Designer
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55719322614803.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55719322614803/
 
 Last Updated: 2026-11-25T17:02:55Z
 

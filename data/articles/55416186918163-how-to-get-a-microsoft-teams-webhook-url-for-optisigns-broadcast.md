@@ -1,6 +1,6 @@
 # How to Get a Microsoft Teams Webhook URL for OptiSigns Broadcast
 
-Article URL: https://optisignshelp.zendesk.com/api/v2/help_center/en-us/articles/55416186918163.json
+Article URL: https://support.optisigns.com/hc/en-us/articles/55416186918163/
 
 Last Updated: 2026-11-25T17:10:49Z
 
