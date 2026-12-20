@@ -76,6 +76,7 @@ def upload_document(client, store_id, file_path, file_hash):
             file=str(file_path),
             config={
                 "display_name": file_path.name,
+                "mime_type": "text/markdown",
                 "custom_metadata": [
                     {
                         "key": "sha256",
@@ -88,6 +89,7 @@ def upload_document(client, store_id, file_path, file_hash):
                         "max_overlap_tokens": CHUNK_OVERLAP,
                     }
                 },
+
             }
         )
     )
