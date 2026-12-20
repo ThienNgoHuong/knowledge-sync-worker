@@ -111,10 +111,11 @@ def main():
 
     api_key = os.getenv("GEMINI_API_KEY")
     model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-    store_name = os.getenv(
-        "GEMINI_FILE_SEARCH_STORE",
-        "fileSearchStores/knowledgesyncstore-51gfc5ifwywo",
-    )
+    store_name = os.getenv("GEMINI_FILE_SEARCH_STORE_ID")
+
+    if not store_name:
+        print("ERROR: GEMINI_FILE_SEARCH_STORE_ID is missing from .env")
+        return 1
 
     if not api_key:
         print("ERROR: GEMINI_API_KEY is missing from .env")
